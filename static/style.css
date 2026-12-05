@@ -1,0 +1,168 @@
+:root {
+  --bg: #1b2430;
+  --panel: #243142;
+  --line: #36465c;
+  --text: #e8edf3;
+  --muted: #9aa8ba;
+  --error: #e0705c;
+  --accent: #e0a63a;      /* T side gold */
+  --accent-ink: #1b2430;
+  --display: "Bahnschrift", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root[data-side="CT"] {
+  --accent: #6f9bd1;      /* CT side blue */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  line-height: 1.5;
+}
+
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+header h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 2rem;
+  letter-spacing: 0.01em;
+}
+header p { margin: 0.25rem 0 2rem; color: var(--muted); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* ---------- inputs ---------- */
+.inputs { display: grid; gap: 1.5rem; }
+
+fieldset { border: 0; margin: 0; padding: 0; }
+legend, .field > label, .field.two label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  padding: 0;
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.sides legend { position: absolute; left: -999px; }
+.sides input { position: absolute; opacity: 0; }
+.sides label {
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+  cursor: pointer;
+  background: var(--panel);
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+.sides input:checked + label { background: var(--accent); color: var(--accent-ink); }
+.sides input:focus-visible + label { outline: 3px solid var(--text); outline-offset: -3px; }
+
+.field.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+input[type="number"] {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+input[type="number"]:focus-visible,
+input[type="range"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.money-row { display: grid; grid-template-columns: 1fr 6.5rem; gap: 0.75rem; align-items: center; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+/* ---------- result ---------- */
+.result { min-width: 0; }
+
+.verdict {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+.reason { margin: 0.9rem 0 2rem; max-width: 38rem; font-size: 1.1rem; }
+
+.meter { margin: 0 0 2rem; }
+.track { height: 0.9rem; background: var(--panel); border-radius: 999px; overflow: hidden; }
+.fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.25s ease-out;
+}
+.ticks { position: relative; height: 2.2rem; margin-top: 0.4rem; }
+.tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+.tick::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 0.5rem;
+  margin: 0 auto 0.15rem;
+  background: var(--muted);
+}
+
+.projection {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.projection dt { color: var(--muted); font-size: 0.9rem; }
+.projection dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+}
+.note { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.error { margin: 1rem 0 0; color: var(--error); }
+
+footer { margin-top: 3rem; font-size: 0.8rem; color: var(--muted); }
+
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; gap: 2rem; }
+  .projection { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

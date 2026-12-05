@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-side="T">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>econ-iq | CS2 round economy advisor</title>
+  <meta name="description" content="Enter your team's money and loss streak. econ-iq tells you what to buy in CS2.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>econ-iq</h1>
+      <p>Tell it your money. It tells you what to buy.</p>
+    </header>
+
+    <div class="layout">
+      <form class="inputs" id="form" aria-label="Round details" onsubmit="return false">
+        <fieldset class="sides">
+          <legend>Your side</legend>
+          <input type="radio" name="side" id="side-t" value="T" checked>
+          <label for="side-t">Terrorists</label>
+          <input type="radio" name="side" id="side-ct" value="CT">
+          <label for="side-ct">Counter-Terrorists</label>
+        </fieldset>
+
+        <div class="field">
+          <label for="money">Money per player</label>
+          <div class="money-row">
+            <input type="range" id="money-range" min="0" max="16000" step="100" value="4000" aria-label="Money slider">
+            <input type="number" id="money" min="0" max="16000" step="50" value="4000" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="field two">
+          <div>
+            <label for="round">Round</label>
+            <input type="number" id="round" min="1" max="60" value="2" inputmode="numeric">
+          </div>
+          <div>
+            <label for="streak">Rounds lost in a row</label>
+            <input type="number" id="streak" min="0" max="20" value="0" inputmode="numeric">
+          </div>
+        </div>
+      </form>
+
+      <section class="result" aria-live="polite">
+        <h2 id="verdict" class="verdict">Full buy</h2>
+        <p id="reason" class="reason"></p>
+
+        <div class="meter" aria-hidden="true">
+          <div class="track"><div class="fill" id="fill"></div></div>
+          <div class="ticks" id="ticks"></div>
+        </div>
+
+        <dl class="projection">
+          <div>
+            <dt>If you win</dt>
+            <dd id="if-win">-</dd>
+          </div>
+          <div>
+            <dt>If you lose</dt>
+            <dd id="if-lose">-</dd>
+          </div>
+          <div>
+            <dt>Whole team now</dt>
+            <dd id="team">-</dd>
+          </div>
+        </dl>
+        <p class="note">Next-round money per player, if you buy nothing this round.</p>
+        <p class="error" id="error" role="alert" hidden></p>
+      </section>
+    </div>
+
+    <footer>
+      <p>Rules of thumb, not official numbers. Not affiliated with Valve. Counter-Strike is a trademark of Valve Corporation.</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
