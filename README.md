@@ -1,13 +1,12 @@
 # econ-iq
 
-[![CI](https://github.com/YOUR-USERNAME/econ-iq/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USERNAME/econ-iq/actions/workflows/ci.yml)
+[![CI](https://github.com/syahibra/econ-iq/actions/workflows/ci.yml/badge.svg)](https://github.com/syahibra/econ-iq/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 **A small CS2 round economy advisor.** Enter your side, round, money and loss streak, and econ-iq tells you whether to full buy, half buy, force or save, and what your money looks like next round.
 
-<!-- Add a screenshot: save it as docs/screenshot.png and uncomment the line below -->
-<!-- ![econ-iq screenshot](docs/screenshot.png) -->
+![econ-iq screenshot](docs/screenshot.png)
 
 ## Features
 
@@ -22,7 +21,7 @@
 You need Python 3.9 or newer.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/econ-iq.git
+git clone https://github.com/syahibra/econ-iq.git
 cd econ-iq
 python app.py
 ```
